@@ -14,15 +14,17 @@ FROM node:24-alpine AS base
 WORKDIR /app
 
 
+# Build from the repository root (the build context must contain LICENSE and NOTICE.md):
+#   docker build -t artillery-test:0.0.1 -f artillery-test/Dockerfile .
 FROM base AS build
 # Copy package files
-COPY package*.json ./
+COPY artillery-test/package*.json ./
 
 # Copy source files and tsconfig
-COPY *.ts tsconfig.json ./
-COPY config/ ./config/
-COPY channels/ ./channels/
-COPY scenarios/ ./scenarios/
+COPY artillery-test/*.ts artillery-test/tsconfig.json ./
+COPY artillery-test/config/ ./config/
+COPY artillery-test/channels/ ./channels/
+COPY artillery-test/scenarios/ ./scenarios/
 
 # Install build dependencies
 RUN npm ci && \
@@ -42,6 +44,9 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/package*.json ./
 
 COPY --from=build /app/dist ./dist
+
+# Legal documentation: the license and notice files must ship with every distribution
+COPY LICENSE NOTICE.md ./
 
 # for test results json file
 RUN mkdir -p /results

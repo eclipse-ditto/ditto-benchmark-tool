@@ -415,7 +415,7 @@ npm run test
 Run from the repository root:
 
 ```bash
-docker build -t artillery-test:0.0.1 artillery-test/
+docker build -t artillery-test:0.0.1 -f artillery-test/Dockerfile .
 ```
 
 Make the image available to your cluster, for example by pushing it to a registry the cluster can access. If its name
@@ -497,6 +497,8 @@ Edit [kubernetes/artillery-test.yaml](kubernetes/artillery-test.yaml) to:
 - [Ditto JavaScript Client](https://github.com/eclipse-ditto/ditto-clients/tree/master/javascript)
 - [KafkaJS Documentation](https://kafka.js.org/)
 
-## License
+## Contributing, Security and License
 
-Eclipse Public License 2.0, see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+- Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). This project follows the Eclipse Foundation [Community Code of Conduct](CODE_OF_CONDUCT.md).
+- Please report vulnerabilities through coordinated disclosure, as described in [SECURITY.md](SECURITY.md), not through public issues.
+- The Eclipse Ditto Benchmark Tool is part of the [Eclipse Ditto](https://eclipse.dev/ditto) project and is licensed under the [Eclipse Public License 2.0](LICENSE). See [NOTICE.md](NOTICE.md) for copyright, trademark and third-party information.
