@@ -1,0 +1,76 @@
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Eclipse Public License 2.0 which is available at
+# http://www.eclipse.org/legal/epl-2.0
+#
+# SPDX-License-Identifier: EPL-2.0
+name: build
+
+on:
+  push:
+    branches:
+      - main
+
+  # Run build for any PR
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to a PR cancels that PR's running build; a build on main is never cancelled mid-run
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: build (Node.js ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        # 22: the minimum Node.js version of Artillery (22.13+); 24: the version of the container image
+        node-version: [22, 24]
+
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Install npm dependencies
+        run: npm ci
+        working-directory: ./artillery-test
+      - name: Compile TypeScript
+        run: npm run build
+        working-directory: ./artillery-test
+
+  docker-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Builds the image only; it is not pushed anywhere
+      - name: Build container image
+        run: docker build -t artillery-test:ci -f artillery-test/Dockerfile .
+      - name: Check that the image contains the compiled code and the legal files
+        run: docker run --rm --entrypoint ls artillery-test:ci /app/dist/artillery.js /app/dist/processor.js /app/LICENSE /app/NOTICE.md
