@@ -49,9 +49,14 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ matrix.node-version }}
+      # Artillery depends on @playwright/browser-chromium, whose install script downloads
+      # Chromium, outside the lockfile; the benchmark does not use Artillery's Playwright
+      # engine, and Playwright does not support Chromium on every runner image
       - name: Install npm dependencies
         run: npm ci
         working-directory: ./artillery-test
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
       - name: Compile TypeScript
         run: npm run build
         working-directory: ./artillery-test

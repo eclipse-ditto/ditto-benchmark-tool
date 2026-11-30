@@ -31,9 +31,13 @@ You need Node.js 22.13 or newer (required by Artillery) and npm. Building the co
 ```shell
 git clone https://github.com/eclipse-ditto/ditto-benchmark-tool.git
 cd ditto-benchmark-tool/artillery-test
-npm ci
+npm ci      # or: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
 npm run build
 ```
+
+Artillery depends on Playwright, which downloads Chromium during installation. The benchmark does not
+use a browser, so set `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` to skip that download, e.g. when Playwright
+does not support Chromium on your platform.
 
 Running a load test also needs a Ditto installation, a Kafka cluster and an MMock instance,
 see [README.md](README.md) for the prerequisites, the configuration and how to run the tool.
