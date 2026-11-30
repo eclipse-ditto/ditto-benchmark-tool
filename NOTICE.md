@@ -1,12 +1,14 @@
+# Notices for Eclipse Ditto Benchmark Tool
+
 This content is produced and maintained by the Eclipse Ditto project.
 
-* Project home: https://www.eclipse.dev/ditto
+* Project home: https://eclipse.dev/ditto
+* Project page: https://projects.eclipse.org/projects/iot.ditto
 
 # Trademarks
 
 * Eclipse Ditto and the Eclipse Ditto project logo are trademarks of the Eclipse Foundation.
 * Eclipse and the Eclipse logo are registered trademarks of The Eclipse Foundation.
-* Java and all Java-based trademarks are trademarks of Oracle Corporation in the United States, other countries, or both.
 
 # Copyright
 
@@ -27,8 +29,25 @@ SPDX-License-Identifier: EPL-2.0
 
 # Third-party Content
 
-This software depends on third party npm packages, which are declared in
-[package.json](artillery-test/package.json) and [package-lock.json](artillery-test/package-lock.json).
+This project depends on the following third-party npm packages at runtime. They
+are not part of the source code repository, but are installed from the npm
+registry (and included in the container image built from this repository):
+
+| Package                                     | Version    | License  |
+|---------------------------------------------|------------|----------|
+| @eclipse-ditto/ditto-javascript-client-node | 3.9.0-M1.1 | EPL-2.0  |
+| artillery                                   | 2.0.30     | MPL-2.0  |
+| defu                                        | 6.1.5      | MIT      |
+| kafkajs                                     | 2.2.4      | MIT      |
+| yaml                                        | 2.8.3      | ISC      |
+
+These packages pull in further transitive dependencies under their own licenses;
+the exact versions are pinned in [package-lock.json](artillery-test/package-lock.json).
+
+The container image is based on the official `node` Docker image (Node.js, MIT,
+on Alpine Linux). The Kubernetes manifests in [kubernetes/](kubernetes/) reference
+the `jordimartin/mmock` (Monster Mock, MIT) and `busybox` images, which are pulled
+from Docker Hub at deployment time and are not distributed with this project.
 
 # Cryptography
 
