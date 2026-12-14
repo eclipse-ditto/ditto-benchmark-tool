@@ -15,7 +15,7 @@ Benchmark tests for [Eclipse Ditto](https://github.com/eclipse-ditto/ditto), bas
 
 - Node.js 22.13+ and npm (required by Artillery)
 - Running Eclipse Ditto instance, e.g. installed with the
-  [Ditto Helm chart](https://github.com/eclipse-ditto/ditto/tree/master/deployment/helm/ditto)
+  [Ditto Helm chart](https://github.com/eclipse-ditto/ditto/tree/main/deployment/helm/ditto)
   (sample values: [ditto-helm-values.yaml](ditto-helm-values.yaml))
 - Running Kafka cluster with topic deletion enabled
 - Running Monster Mock (MMock) instance for HTTP push endpoints (config included in [kubernetes/](kubernetes/) and [mmock/](mmock/))
@@ -494,7 +494,7 @@ Edit [kubernetes/artillery-test.yaml](kubernetes/artillery-test.yaml) to:
 
 - [Artillery Documentation](https://www.artillery.io/docs)
 - [Eclipse Ditto Documentation](https://eclipse.dev/ditto/)
-- [Ditto JavaScript Client](https://github.com/eclipse-ditto/ditto-clients/tree/master/javascript)
+- [Ditto JavaScript Client](https://github.com/eclipse-ditto/ditto-clients/tree/main/javascript)
 - [KafkaJS Documentation](https://kafka.js.org/)
 
 ## Contributing, Security and License
